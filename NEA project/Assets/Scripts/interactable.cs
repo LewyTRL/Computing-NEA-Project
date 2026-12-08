@@ -1,22 +1,65 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class Food : MonoBehaviour
 {
+
+    public Controller player;
+    public bool held;
+
+    private bool interactcheck;
+    private float toucherradius = 0.2f;
+
+    public Transform Toucher;
+    public LayerMask DefaultLayer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+       
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
+        if (interactcheck)
+        {
+            player.nearestobject = this.gameObject;
+        }
+
+        if (held)
+        {
+            transform.position = new Vector3(player.transform.position.x, player.transform.position.y + 0.6f);
+        }
     }
 
-   //interact is called upon object interaction
-    void interact()
+    public void pickup()
     {
-        //food object will increment the "food counter" by 1 and then destroy the food item
+        held = true;
     }
+
+    public void dropped()
+    {
+        held = false;
+    }
+
+   
+
+   //interact is called upon object interaction
+    public void consume()
+    {
+        //subroutine will be called when the object needs to be removed
+        Object.Destroy(this.gameObject);
+    }
+
+    void FixedUpdate()
+    {
+        interactcheck = Physics2D.OverlapCircle(Toucher.position, 5 * toucherradius, DefaultLayer);
+        
+
+    }   
+
+
 }
+

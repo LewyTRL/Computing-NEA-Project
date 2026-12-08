@@ -21,7 +21,7 @@ public class UIManager : MonoBehaviour
     }
     public void Updatescore(int playerscore)
     {
-        Foodcounter.text = "score = " + playerscore;
+        Foodcounter.text = "Food = " + playerscore;
     }
 }
 
