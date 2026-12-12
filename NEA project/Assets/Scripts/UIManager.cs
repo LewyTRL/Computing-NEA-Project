@@ -6,6 +6,7 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField]
     public TMP_Text Foodcounter;
+    public TMP_Text Timertext;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,6 +23,13 @@ public class UIManager : MonoBehaviour
     public void Updatescore(int playerscore)
     {
         Foodcounter.text = "Food = " + playerscore;
+
+
+    }
+    public void Updatetimer(int timeleft)
+    {
+
+        Timertext.text = "Time Remaining = " + timeleft;
     }
 }
 

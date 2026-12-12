@@ -16,7 +16,7 @@ public class Food : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
+        held = false;
     }
 
     // Update is called once per frame
@@ -58,8 +58,12 @@ public class Food : MonoBehaviour
         interactcheck = Physics2D.OverlapCircle(Toucher.position, 5 * toucherradius, DefaultLayer);
         
 
-    }   
+    }
 
-
+    public void create()
+    {
+        //subroutine will be called when the object needs to be created
+        Object.Instantiate(this.gameObject, new Vector3(Random.Range(-5.0f, 5.0f), Random.Range(-5.0f, 5.0f)), Quaternion.identity);
+    }
 }
 

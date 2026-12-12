@@ -79,11 +79,15 @@ public class Controller : MonoBehaviour
         if (Input.GetKeyDown("e") && isholding)
         {
             addscore(1);
+            heldobject.create();
             heldobject.consume();
+
             isholding = false;
            
 
         }
+
+
     }
 
     private void FixedUpdate()
