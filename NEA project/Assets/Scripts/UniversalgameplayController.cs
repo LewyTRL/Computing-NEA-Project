@@ -4,12 +4,13 @@ public class UniversalgameplayController : MonoBehaviour
 {
     private UIManager uimanager;
 
-    public int timeremaining = 10;
+    public float timeremaining = 11;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Start()
     {
         uimanager = GameObject.Find("Canvas").GetComponent<UIManager>();
+  
     }
 
     // Update is called once per frame
@@ -17,12 +18,12 @@ public class UniversalgameplayController : MonoBehaviour
     {
         if (timeremaining > 0)
         {
-            timeremaining -= (int)Time.deltaTime;
-            uimanager.Updatetimer(timeremaining);
+            timeremaining -= Time.deltaTime;
+            uimanager.Updatetimer((int)timeremaining);
         }
         if (timeremaining <= 0)
         {
-            timeremaining = 10;
+            timeremaining = 11;
         }
     }
 }

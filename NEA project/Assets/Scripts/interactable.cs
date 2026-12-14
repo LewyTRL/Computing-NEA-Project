@@ -1,10 +1,14 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.UIElements;
 
 public class Food : MonoBehaviour
 {
 
     public Controller player;
+    public UniversalgameplayController gamecontroller;
+    
+
     public bool held;
 
     private bool interactcheck;
@@ -17,6 +21,8 @@ public class Food : MonoBehaviour
     void Start()
     {
         held = false;
+
+
     }
 
     // Update is called once per frame
@@ -32,6 +38,12 @@ public class Food : MonoBehaviour
         {
             transform.position = new Vector3(player.transform.position.x, player.transform.position.y + 0.6f);
         }
+
+        if (gamecontroller.timeremaining <= 1)
+        {
+            cycle();
+        }
+
     }
 
     public void pickup()
@@ -64,6 +76,12 @@ public class Food : MonoBehaviour
     {
         //subroutine will be called when the object needs to be created
         Object.Instantiate(this.gameObject, new Vector3(Random.Range(-5.0f, 5.0f), Random.Range(-5.0f, 5.0f)), Quaternion.identity);
+    }
+
+    public void cycle()
+    {
+        create();
+        Object.Destroy(this.gameObject);
     }
 }
 
