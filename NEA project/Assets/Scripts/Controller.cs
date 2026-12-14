@@ -17,7 +17,7 @@ public class Controller : MonoBehaviour
 
 
     private UIManager uimanager;
-    private int score;
+    public int score;
 
     private Rigidbody2D rb;
     private bool isgrounded;
@@ -79,7 +79,7 @@ public class Controller : MonoBehaviour
         if (Input.GetKeyDown("e") && isholding)
         {
             addscore(1);
-            heldobject.create();
+
             heldobject.consume();
 
             isholding = false;

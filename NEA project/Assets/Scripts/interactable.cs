@@ -22,6 +22,8 @@ public class Food : MonoBehaviour
     {
         held = false;
 
+        player = GameObject.Find("Creature1").GetComponent<Controller>();
+        gamecontroller = GameObject.Find("Universal controller").GetComponent<UniversalgameplayController>();
 
     }
 
@@ -39,9 +41,9 @@ public class Food : MonoBehaviour
             transform.position = new Vector3(player.transform.position.x, player.transform.position.y + 0.6f);
         }
 
-        if (gamecontroller.timeremaining <= 1)
+        if (gamecontroller.timeremaining < 0)
         {
-            cycle();
+            consume();
         }
 
     }
@@ -72,16 +74,8 @@ public class Food : MonoBehaviour
 
     }
 
-    public void create()
-    {
-        //subroutine will be called when the object needs to be created
-        Object.Instantiate(this.gameObject, new Vector3(Random.Range(-5.0f, 5.0f), Random.Range(-5.0f, 5.0f)), Quaternion.identity);
-    }
 
-    public void cycle()
-    {
-        create();
-        Object.Destroy(this.gameObject);
-    }
+
+
 }
 
